@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acervo do Livre Pensador</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Ícones do Phosphor Icons para deixar o visual profissional -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="ph-fill ph-brain"></i>
+                <h1>Acervo do <span>Livre Pensador</span></h1>
+            </div>
+            <p class="tagline">Conectando mentes fora das telas: Filosofia, Psicologia e Autoconhecimento.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Seção de Criar Encontro -->
+        <section class="create-section">
+            <h2><i class="ph ph-plus-circle"></i> Propor um Encontro Presencial</h2>
+            <form id="form-encontro">
+                <div class="form-grid">
+                    <input type="text" id="titulo" placeholder="Tema da palestra/roda (ex: Estoicismo no dia a dia)" required>
+                    <input type="text" id="organizador" placeholder="Seu nome (Organizador)" required>
+                    <select id="categoria">
+                        <option value="Filosofia">Filosofia</option>
+                        <option value="Psicologia">Psicologia</option>
+                        <option value="Autoconhecimento">Autoconhecimento</option>
+                    </select>
+                    <input type="text" id="local" placeholder="Local Público (ex: Parque Ibirapuera - Portão 3)" required>
+                    <input type="text" id="data" placeholder="Data e Hora (ex: Sábado, 15h)" required>
+                </div>
+                <textarea id="descricao" rows="2" placeholder="Breve resumo do que será debatido..." required></textarea>
+                <button type="submit" class="btn-neon">Publicar Encontro no Mural</button>
+            </form>
+        </section>
+
+        <!-- Mural de Encontros -->
+        <section class="feed-section">
+            <div class="feed-header">
+                <h2><i class="ph ph-users-three"></i> Próximos Encontros Presenciais</h2>
+                <div class="filtros">
+                    <button class="filtro-btn ativo" onclick="filtrar('Todos')">Todos</button>
+                    <button class="filtro-btn" onclick="filtrar('Filosofia')">Filosofia</button>
+                    <button class="filtro-btn" onclick="filtrar('Psicologia')">Psicologia</button>
+                    <button class="filtro-btn" onclick="filtrar('Autoconhecimento')">Autoconhecimento</button>
+                </div>
+            </div>
+
+            <div id="lista-encontros" class="cards-grid">
+                <!-- Os cards serão inseridos aqui pelo JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Acervo do Livre Pensador © 2026 - Conhecimento compartilhado em espaços públicos.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
